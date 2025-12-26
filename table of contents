@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>ERT 목차 관리 시스템</title>
+    <style>
+        :root {
+            --primary-color: #007f7a;
+            --bg-gray: #f9f9f9;
+            --border-color: #ddd;
+            --text-color: #333;
+        }
+
+        body { font-family: 'Pretendard', sans-serif; color: var(--text-color); margin: 20px; background-color: #eee; }
+
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+        h2 { font-size: 20px; margin-bottom: 20px; }
+
+        /* 1. 상단 트리 구조 보기 (Sitemap) */
+        .tree-view-section {
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            background: var(--bg-gray);
+        }
+
+        .tree-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 5px;
+        }
+
+        .tree-item.level-2 { margin-left: 30px; border-left: 3px solid var(--primary-color); }
+
+        .tree-item .handle { cursor: grab; margin-right: 15px; color: #aaa; }
+        .tree-item .title { flex-grow: 1; font-weight: 500; }
+        
+        .btn-group { display: flex; gap: 5px; }
+        .btn-sm {
+            padding: 5px 10px;
+            border: 1px solid var(--border-color);
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        .btn-sm:hover { background: #f0f0f0; }
+
+        /* 2. 가로형 편집 인터페이스 (가로 탭 및 버튼) */
+        .editor-section {
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tab-bar { display: flex; border-bottom: 2px solid #eee; margin-bottom: 20px; }
+        .tab {
+            padding: 10px 25px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #888;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+
+        .sub-menu-area { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+        
+        .pill {
+            background: #e6f2f2;
+            border: 1px solid var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            border: 1px dashed #aaa;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #888;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* 3. 하단 이미지 미리보기 영역 */
+        .preview-section {
+            background: #f4f4f4;
+            border-radius: 5px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            min-height: 250px;
+        }
+
+        .preview-content h3 { font-size: 28px; margin-bottom: 10px; }
+        .preview-content p { color: #666; }
+
+        .btn-img-change {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #555;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .footer-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+        .btn-primary { background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-outline { background: white; border: 1px solid var(--primary-color); color: var(--primary-color); padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>보고서 목차 구성 (관리자 모드)</h2>
+
+    <div class="tree-view-section">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+            <span style="font-weight: bold;">전체 목차 구조 (Sitemap)</span>
+            <button class="btn-sm">디자인 일괄 설정</button>
+        </div>
+        
+        <div class="tree-item">
+            <span class="handle">⠿</span>
+            <span class="title">Overview</span>
+            <div class="btn-group">
+                <button class="btn-sm">✎ 수정</button>
+                <button class="btn-sm">👁 숨김</button>
+                <button class="btn-sm">🗑 삭제</button>
+            </div>
+        </div>
+        <div class="tree-item level-2">
+            <span class="handle">⠿</span>
+            <span class="title">CEO 메시지 (선택됨)</span>
+            <div class="btn-group">
+                <button class="btn-sm">✎ 수정</button>
+                <button class="btn-sm">👁 숨김</button>
+                <button class="btn-sm">🗑 삭제</button>
+            </div>
+        </div>
+        <div class="tree-item level-2">
+            <span class="handle">⠿</span>
+            <span class="title">About SK ecoplant</span>
+            <div class="btn-group">
+                <button class="btn-sm">✎ 수정</button>
+                <button class="btn-sm">👁 숨김</button>
+                <button class="btn-sm">🗑 삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="editor-section">
+        <div class="tab-bar">
+            <div class="tab active">Overview</div>
+            <div class="tab">Sustainability</div>
+            <div class="tab">Focus Area</div>
+            <div class="tab">General Area</div>
+            <div class="tab">Appendix</div>
+        </div>
+
+        <p style="font-size: 13px; color: #888; margin-bottom: 10px;">Overview 하위 메뉴 (드래그하여 순서 변경 가능)</p>
+        <div class="sub-menu-area">
+            <div class="pill">CEO 메시지 <span>✕</span></div>
+            <div class="pill">About SK ecoplant <span>✕</span></div>
+            <div class="pill">SK에코엔지니어링 <span>✕</span></div>
+            <button class="btn-add">+ 메뉴 추가</button>
+        </div>
+    </div>
+
+    <div class="preview-section">
+        <button class="btn-img-change">이미지 변경</button>
+        <div class="preview-content">
+            <h3>CEO 메시지</h3>
+            <p>헤더 이미지 영역 미리보기</p>
+        </div>
+    </div>
+
+    <div class="footer-btns">
+        <span style="flex-grow: 1; color: #999; font-size: 12px; align-self: center;">초기화 및 처음부터 목차 다시 작성하기</span>
+        <button class="btn-outline">미리보기</button>
+        <button class="btn-primary">저장 및 편집 계속하기</button>
+    </div>
+</div>
+
+<script>
+    // 간단한 탭 전환 예시 로직
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            // 여기에 각 탭에 맞는 서브메뉴와 이미지를 불러오는 로직을 추가할 수 있습니다.
+        });
+    });
+</script>
+
+</body>
+</html>
